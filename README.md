@@ -5,6 +5,7 @@
 | 파일 | 용도 |
 |---|---|
 | `docs/recording_script.md` | 녹음할 때 읽을 한국어 대본 (약 5~7분 분량) |
+| `docs/install_guide.md` | 처음부터 따라 하는 설치 가이드 |
 | `scripts/check_audio.py` | 녹음 파일 점검 (총 길이, 샘플레이트, 클리핑, 너무 작은 소리) |
 | `scripts/tts_client.py` | 학습한 모델을 API로 불러 문장을 음성 파일로 만들기 |
 
@@ -22,8 +23,10 @@
 
 ## 1. 설치
 
-1. GPT-SoVITS GitHub 페이지의 README에 있는 **Windows 통합 패키지(Integrated Package)** 링크(HuggingFace)에서 최신 `.7z` 파일을 받습니다.
-   - **RTX 50 시리즈**(5060/5070/5080/5090)라면 파일명에 `nvidia50`이 들어간 패키지를 받으세요.
+> 👉 처음이라면 **[docs/install_guide.md](docs/install_guide.md)** 의 단계별 설치 가이드를 따라 하세요. 아래는 요약입니다.
+
+1. [GPT-SoVITS Windows 패키지 페이지](https://huggingface.co/lj1995/GPT-SoVITS-windows-package/tree/main)에서 가장 최근 날짜의 `.7z` 파일을 받습니다.
+   - **RTX 50 시리즈**(5060/5070/5080/5090)라면 50 시리즈 전용 표시(`nvidia50` 등)가 있는 패키지가 있으면 그걸 받으세요.
    - RTX 20/30/40 시리즈는 일반 패키지를 받으면 됩니다.
 2. [7-Zip](https://www.7-zip.org/)으로 압축을 풉니다.
    - ⚠️ 경로에 **한글이나 공백이 없는 곳**에 푸세요. 예: `C:\AI\GPT-SoVITS`
@@ -143,7 +146,7 @@ runtime\python.exe C:\경로\AI-VoiceClone\scripts\tts_client.py ^
 
 - **`go-webui.bat`이 바로 꺼짐** → 경로에 한글/공백이 있는지 확인. 백신이 파일을 막았는지 확인.
 - **CUDA out of memory** → batch size 줄이기, 다른 프로그램(게임, 브라우저 영상) 끄기.
-- **RTX 50 시리즈에서 학습 에러** → `nvidia50` 패키지를 받았는지 확인.
+- **RTX 50 시리즈에서 학습 에러** → 50 시리즈 전용 패키지를 받았는지 확인.
 - **WebUI가 안 열림** → 콘솔에 나온 주소(`http://localhost:9874`)를 브라우저에 직접 입력.
 
 ---
