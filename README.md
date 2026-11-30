@@ -152,3 +152,15 @@ runtime\python.exe C:\경로\AI-VoiceClone\scripts\tts_client.py ^
 ---
 
 ⚠️ 본인 목소리, 또는 당사자의 명시적 동의를 받은 목소리만 사용하세요. 타인 사칭·사기 등에 사용하면 법적 책임이 따릅니다.
+
+---
+
+## 7. 학습이 끝난 모델 정리하고 비공개 저장소에 올리기
+
+```bat
+cd C:\AI\GPT-SoVITS-v5-20261006
+runtime\python.exe package_model.py --repo C:\AI\AI-VoiceClone --push
+```
+
+가중치 검증 → 참고 음성 후보 자동 선택 → `models\<이름>\`에 정리 → Git LFS 로 push 까지 한 번에 합니다.
+`--push` 없이 실행하면 정리와 복사까지만 합니다. ⚠ **비공개 저장소에만** 올리세요.
