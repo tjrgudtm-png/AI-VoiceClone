@@ -22,6 +22,7 @@ import subprocess
 import sys
 import time
 import wave
+import zipfile
 from pathlib import Path
 
 
@@ -53,9 +54,10 @@ def check_weight(p: Path) -> str | None:
     """문제가 있으면 설명을, 정상이면 None 을 돌려준다."""
     if p.stat().st_size < 1_000_000:
         return f"파일이 너무 작습니다 ({p.stat().st_size} bytes) — 저장이 덜 끝났을 수 있어요"
-    with p.open("rb") as f:
-        if f.read(2) != b"PK":  # PyTorch 가중치는 zip 형식
-            return "PyTorch 가중치 형식이 아닙니다 (저장 중 끊겼을 수 있어요)"
+    # PyTorch 가중치는 zip 형식이고, 끝부분(목차)이 있어야 끝까지 저장된 파일입니다.
+    # 디스크가 가득 차서 저장이 중간에 끊기면 이 목차가 없습니다.
+    if not zipfile.is_zipfile(p):
+        return "끝까지 저장되지 않은 파일입니다 (디스크 부족 등으로 끊겼을 수 있어요) — 지우고 다시 학습하세요"
     return None
 
 
